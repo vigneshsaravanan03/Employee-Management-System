@@ -1,0 +1,66 @@
+<!-- <p>viewemployee works!</p> -->
+ <nav class="navbar navbar-expand-lg navbar-dark bg-primary px-4 mb-4">
+  <a class="navbar-brand" roterLink="/admindashurl">Admin Panel</a>
+  <button
+    class="navbar-toggler"
+    type="button"
+    data-bs-toggle="collapse"
+    data-bs-target="#navbarNav"
+  >
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav me-auto">
+      <li class="nav-item"><a class="nav-link" routerLink="/admindashurl">Dashboard</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/adminregisterurl">Register Employee</a></li>
+      <li class="nav-item"><a class="nav-link" routerLink="/manageleaveurl">Manage Leave</a></li>
+        <!-- <li class="nav-item"><a class="nav-link" routerLink="/admin/department">Manage Department</a></li> -->
+        <!-- <li class="nav-item"><a class="nav-link" routerLink="/admin/attendance">Mark Attendance</a></li> -->
+        <!-- <li class="nav-item"><a class="nav-link" routerLink="/admin/taskassign">Assign Task</a></li> -->
+      <li class="nav-item"><a class="nav-link" routerLink="/viewemployeeurl">View Employee</a></li>
+    </ul>
+    <button class="btn btn-light" (click)="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="container py-3">
+  <h3 class="mb-4">Employee List</h3>
+
+  <table class="table table-bordered table-striped table-hover align-middle">
+    <thead class="table-primary">
+      <tr>
+        <th>Employee ID</th>
+        <th>Name</th>
+        <th>Designation</th>
+        <th>Phone Number</th>
+        <th>Date of Joining</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of employee | paginate:{itemsPerPage: count, currentPage: p}">
+        <td>{{ emp.empId}}</td>
+        <td>{{ emp.empName }}</td>
+        <td>{{emp.role}}</td>
+        <td>{{ emp.phoneNo }}</td>
+        <td>{{ emp.joiningDate }}</td>
+        <!-- <td>{{ emp.attendanceStatus }}%</td> -->
+        <td>
+          <!-- Uncomment if you want Edit/Delete -->
+          
+          <button class="btn btn-sm btn-warning me-2" (click)="updateEmployee(emp.empId)">Update</button>
+          <button class="btn btn-sm btn-danger" (click)="deleteEmployee(emp.empId,emp.empName)">Delete</button>
+         
+        </td>
+      </tr>
+      <!-- <tr *ngIf="(employees$ | async)?.length === 0">
+        <td colspan="5" class="text-center">No employees found.</td>
+      </tr> -->
+    </tbody>
+  </table>
+
+  <div class="textright">
+    <pagination-controls (pageChange)="p = $event"></pagination-controls>
+  </div>
+</div>
+

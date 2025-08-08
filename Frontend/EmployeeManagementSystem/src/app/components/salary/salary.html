@@ -1,0 +1,107 @@
+<div class="container-fluid">
+  <div class="row">
+
+    <!-- Sidebar -->
+    <nav class="col-md-3 col-lg-2 d-md-block bg-primary text-white sidebar py-4 shadow-sm">
+      <div class="position-sticky">
+        <h4 class="text-center mb-4">Employee Panel</h4>
+        <ul class="nav flex-column px-3">
+          <li class="nav-item mb-3"><a class="nav-link text-white" routerLink="/employeedashurl">🏠 Dashboard</a></li>
+          <li class="nav-item mb-3"><a class="nav-link text-white" routerLink="/myprofileurl">👤 My Profile</a></li>
+          <li class="nav-item mb-3"><a class="nav-link text-white" routerLink="/leaveurl">📝 Leave</a></li>
+          <li class="nav-item mb-3"><a class="nav-link text-white" routerLink="/salaryurl">💰 Salary</a></li>
+          <li class="nav-item mb-3"><a class="nav-link text-white" routerLink="/settingsurl">⚙️ Settings</a></li>
+          <li class="nav-item mb-3"><a class="nav-link text-white" (click)="logout()">🚪 Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+
+      <!-- Month & Year Selection -->
+      <div class="card p-3 mt-4">
+        <div class="row g-3 align-items-end">
+          <div class="col-md-4">
+            <label class="form-label">Select Month</label>
+            <select class="form-select" [(ngModel)]="selectedMonth">
+              <option value="">-- Choose Month --</option>
+              <option *ngFor="let m of months" [value]="m">{{ m }}</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label">Select Year</label>
+            <input type="number" class="form-control" [(ngModel)]="selectedYear" placeholder="YYYY" />
+          </div>
+          <div class="col-md-4">
+            <button class="btn btn-primary w-100" (click)="fetchSalary()">View Salary</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading -->
+      <!-- <div *ngIf="loading" class="text-center mt-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-3">Loading salary details...</p>
+      </div> -->
+
+      <!-- Payslip Display -->
+      <div class="container mt-4" *ngIf="!loading && empSalaryObj">
+        <h3 class="mb-4">Payslip - {{ empSalaryObj.month }} {{ empSalaryObj.year }}</h3>
+
+        <div class="card shadow p-4">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <p><strong>Employee ID:</strong> {{ empSalaryObj.employee?.empId }}</p>
+              <p><strong>Name:</strong> {{ empSalaryObj.employee?.empName }}</p>
+              <p><strong>Department:</strong> {{ empSalaryObj.employee?.department?.deptName }}</p>
+            </div>
+            <div class="col-md-6 text-md-end">
+              <p><strong>Month:</strong> {{ empSalaryObj.month }}</p>
+              <p><strong>Year:</strong> {{ empSalaryObj.year }}</p>
+              <p><strong>Generated On:</strong> {{ todayDate | date:'dd-MM-yyyy' }}</p>
+            </div>
+          </div>
+
+          <hr />
+
+          <div class="row">
+            <div class="col-md-6">
+              <h5>Earnings</h5>
+              <ul class="list-group mb-3">
+                <li class="list-group-item d-flex justify-content-between"><span>Basic</span><span>₹{{ empSalaryObj.basic }}</span></li>
+                <li class="list-group-item d-flex justify-content-between"><span>HRA</span><span>₹{{ empSalaryObj.hra }}</span></li>
+                <li class="list-group-item d-flex justify-content-between"><span>Other Allowance</span><span>₹{{ empSalaryObj.otherAllowance }}</span></li>
+                <li class="list-group-item d-flex justify-content-between"><span>Gross Salary</span><span>₹{{ empSalaryObj.grossSalary }}</span></li>
+              </ul>
+            </div>
+
+            <div class="col-md-6">
+              <h5>Deductions</h5>
+              <ul class="list-group mb-3">
+                <li class="list-group-item d-flex justify-content-between"><span>PF</span><span>₹{{ empSalaryObj.pf }}</span></li>
+                <li class="list-group-item d-flex justify-content-between"><span>ESI</span><span>₹{{ empSalaryObj.esi }}</span></li>
+                <!-- <li class="list-group-item d-flex justify-content-between"><span>Other</span><span>₹{{ empSalaryObj.otherDeductions }}</span></li> -->
+              </ul>
+            </div>
+          </div>
+
+          <hr />
+
+          <div class="text-end">
+            <h5><strong>Net Salary:</strong> ₹{{ empSalaryObj.netSalary }}</h5>
+            <button class="btn btn-primary mt-3" (click)="downloadPayslip(empSalaryObj.employee?.empId)">
+              ⬇️ Download Payslip
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- No Data -->
+      <div *ngIf="!loading && !empSalaryObj" class="text-center mt-5">
+        <p>No salary record found for the selected month and year.</p>
+      </div>
+
+    </main>
+  </div>
+</div>

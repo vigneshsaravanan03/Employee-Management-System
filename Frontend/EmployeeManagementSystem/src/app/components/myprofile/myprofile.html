@@ -1,0 +1,84 @@
+<div class="container-fluid">
+  <div class="row min-vh-100">
+
+    <!-- Sidebar -->
+    <nav class="col-md-3 col-lg-2 d-md-block bg-primary text-white sidebar py-4 shadow-sm">
+      <div class="position-sticky">
+        <h4 class="text-center mb-4">Employee Panel</h4>
+        <ul class="nav flex-column px-3">
+          <li class="nav-item mb-3">
+            <a class="nav-link text-white" routerLink="/employeedashurl">🏠 Dashboard</a>
+          </li>
+          <li class="nav-item mb-3">
+            <a class="nav-link text-white" routerLink="/myprofileurl">👤 My Profile</a>
+          </li>
+          <li class="nav-item mb-3">
+            <a class="nav-link text-white" routerLink="/leaveurl">📝 Leave</a>
+          </li>
+          <li class="nav-item mb-3">
+            <a class="nav-link text-white" routerLink="/salaryurl">💰 Salary</a>
+          </li>
+          <li class="nav-item mb-3">
+            <a class="nav-link text-white" routerLink="/settingsurl">⚙️ Settings</a>
+          </li>
+          <li class="nav-item mb-3">
+            <a class="nav-link text-white" (click)="logout()">🚪 Logout</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Profile Content in Card -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4 d-flex justify-content-center">
+      <div class="card shadow w-100" style="max-width: 800px;">
+        <div class="card-header bg-primary text-white text-center">
+          <h4 class="mb-0">Employee Profile</h4>
+        </div>
+        <div class="card-body text-center" *ngIf="employee">
+
+          <!-- Profile Picture Placeholder -->
+          <img src="https://via.placeholder.com/100" alt="Profile" class="rounded-circle mb-4" style="width: 100px; height: 100px; object-fit: cover;">
+
+          <table class="table table-borderless text-start w-100">
+            <tbody>
+              <tr>
+                <th scope="row">Name:</th>
+                <td>{{ employee.empName }}</td>
+              </tr>
+              <tr>
+                <th scope="row">Employee Id:</th>
+                <td>{{ employee.empId }}</td>
+              </tr>
+              <tr>
+                <th scope="row">Designation:</th>
+                <td>{{ employee.role }}</td>
+              </tr>
+              <tr>
+                <th scope="row">Email:</th>
+                <td>{{ employee.email }}</td>
+              </tr>
+              <tr>
+                <th scope="row">Phone:</th>
+                <td>{{ employee.phoneNo }}</td>
+              </tr>
+              <tr>
+                <th scope="row">Gender:</th>
+                <td>{{ employee.gender }}</td>
+              </tr>
+              <tr *ngIf="employee.department">
+                <th scope="row">Department:</th>
+                <td>{{ employee.department.deptName }}</td>
+              </tr>
+              <tr>
+                <th scope="row">Joining Date:</th>
+                <td>{{ employee.joiningDate }}</td>
+              </tr>
+            </tbody>
+          </table>
+
+        </div>
+      </div>
+    </main>
+
+  </div>
+</div>

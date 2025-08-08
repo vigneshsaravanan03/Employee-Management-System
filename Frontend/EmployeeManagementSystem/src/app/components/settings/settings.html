@@ -1,0 +1,72 @@
+<div class="container-fluid">
+  <div class="row">
+
+    <!-- Sidebar -->
+    <nav class="col-md-3 col-lg-2 d-md-block bg-primary text-white sidebar py-4 shadow-sm">
+      <div class="position-sticky">
+        <h4 class="text-center mb-4">Employee Panel</h4>
+        <ul class="nav flex-column px-3">
+          <li class="nav-item mb-3">
+            <a class="nav-link text-white" routerLink="/employeedashurl">🏠 Dashboard</a>
+          </li>
+          <li class="nav-item mb-3">
+            <a class="nav-link text-white" routerLink="/myprofileurl">👤 My Profile</a>
+          </li>
+          <li class="nav-item mb-3">
+            <a class="nav-link text-white" routerLink="/leaveurl">📝 Leave</a>
+          </li>
+          <li class="nav-item mb-3">
+            <a class="nav-link text-white" routerLink="/salaryurl">💰 Salary</a>
+          </li>
+          <li class="nav-item mb-3">
+            <a class="nav-link text-white" routerLink="/settingsurl">⚙️ Settings</a>
+          </li>
+          <li class="nav-item mb-3">
+            <a class="nav-link text-white" (click)="logout()">🚪 Logout</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Form Section in a Centered Card -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4 d-flex justify-content-center">
+      <div class="card shadow" style="max-width: 600px; width: 100%;">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">Update Profile</h4>
+        </div>
+        <div class="card-body">
+          <form #settingsForm="ngForm" (ngSubmit)="onSubmit()">
+
+            <div class="mb-3">
+              <label class="form-label">Name</label>
+              <input type="text" name="empName" [(ngModel)]="employee.empName" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Phone Number</label>
+              <input type="text" name="phoneNo" [(ngModel)]="employee.phoneNo" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Old Password</label>
+              <input type="password" name="oldPassword" [(ngModel)]="oldPassword" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">New Password</label>
+              <input type="password" name="newPassword" [(ngModel)]="newPassword" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Confirm New Password</label>
+              <input type="password" name="confirmPassword" [(ngModel)]="confirmPassword" class="form-control" required />
+            </div>
+
+            <button type="submit" class="btn btn-success w-100" [disabled]="settingsForm.invalid">Update</button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+  </div>
+</div>

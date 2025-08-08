@@ -1,0 +1,70 @@
+<!-- <p>admindashboard works!</p>
+<button (click)="onRegister()">register</button>
+<button (click)="onView()">Manage Employee</button>
+<button (click)="onApprove()">Manage Leave</button> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    rel="stylesheet"/>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary px-4 mb-4">
+    <a class="navbar-brand" roterLink="/admindashurl">Admin Panel</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" routerLink="/adminregisterurl">Register Employee</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/manageleaveurl">Manage Leave</a></li>
+        <!-- <li class="nav-item"><a class="nav-link" routerLink="/admin/department">Manage Department</a></li> -->
+        <!-- <li class="nav-item"><a class="nav-link" routerLink="/admin/attendance">Mark Attendance</a></li> -->
+        <!-- <li class="nav-item"><a class="nav-link" routerLink="/admin/taskassign">Assign Task</a></li> -->
+        <li class="nav-item"><a class="nav-link" routerLink="/viewemployeeurl">View Employee</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/generatesalaryurl">Generate Salary</a></li>
+
+      </ul>
+      <button class="btn btn-light" (click)="logout()" type="button">Logout</button>
+    </div>
+  </nav>
+
+  <div class="container py-4">
+    <h3 class="mb-4">Dashboard Overview</h3>
+    <div class="row g-4">
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="card text-white bg-primary p-3">
+          <h5><i class="bi bi-people-fill me-2"></i>Total Employees</h5>
+          <p class="fs-3">{{ totalEmployees }}</p>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="card text-white bg-success p-3">
+          <h5><i class="bi bi-calendar-check-fill me-2"></i>Attendance Today</h5>
+          <p class="fs-3">{{ attendancePercent }}</p>
+        </div>
+      </div>
+
+      <div class="col-sm-6 col-lg-3">
+        <div class="card text-white bg-warning p-3">
+          <h5><i class="bi bi-clipboard2-check-fill me-2"></i>Tasks Assigned</h5>
+          <p class="fs-3">{{ tasksCount }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
